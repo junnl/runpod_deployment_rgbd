@@ -1,5 +1,5 @@
 # 使用稳定的 PyTorch 基础镜像
-FROM pytorch/pytorch:2.1.0-cuda11.8-cudnn8-devel
+FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-devel
 
 # 设置工作目录
 WORKDIR /
@@ -12,9 +12,20 @@ ENV HF_HOME=/workspace/cache
 # 创建缓存目录
 RUN mkdir -p /workspace/cache
 
-# 复制并安装依赖
+# 更新 pip 并复制依赖文件
+RUN pip install --upgrade pip
 COPY builder/requirements.txt .
+
+# 安装依赖（分步安装以便调试）
+RUN pip install --no-cache-dir runpod>=1.6.0
+RUN pip install --no-cache-dir torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu117
+RUN pip install --no-cache-dir transformers==4.35.2 accelerate==0.24.1
 RUN pip install --no-cache-dir -r requirements.txt
+
+# 验证关键包安装
+RUN python -c "import torch; print(f'PyTorch version: {torch.__version__}')"
+RUN python -c "import transformers; print(f'Transformers version: {transformers.__version__}')"
+RUN python -c "import runpod; print('RunPod SDK imported successfully')"
 
 # 复制处理函数
 COPY src/handler.py .
