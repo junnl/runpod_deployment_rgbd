@@ -1,0 +1,20 @@
+# RunPod Serverless Requirements for RMBG-1.4 Background Removal
+
+# RunPod SDK
+runpod>=1.6.0
+
+# PyTorch (通常 RunPod 镜像已包含，但为了确保版本兼容性)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Transformers for RMBG-1.4 model
+transformers>=4.30.0
+accelerate>=0.20.0
+
+# Image processing
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+
+# Utilities
+requests>=2.31.0
