@@ -1,5 +1,5 @@
-# 使用 RunPod 官方 PyTorch 镜像作为基础镜像
-FROM runpod/pytorch:2.1.1-py3.10-cuda11.8.0-devel-ubuntu22.04
+# 使用稳定的 PyTorch 基础镜像
+FROM pytorch/pytorch:2.1.0-cuda11.8-cudnn8-devel
 
 # 设置工作目录
 WORKDIR /
